@@ -1,0 +1,9 @@
+# Local secrets
+/.env
+/.env.*
+!/.env.example
+
+# Generated and local-only files
+/node_modules/
+/dist/
+/.playwright-mcp/

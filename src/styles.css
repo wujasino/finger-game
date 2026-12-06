@@ -1,0 +1,165 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  font-family: Inter, "Segoe UI", sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-tap-highlight-color: transparent;
+  background: #193f35;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-width: 320px;
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+button,
+textarea {
+  font: inherit;
+}
+
+[class*="font-['Nunito']"] {
+  font-family: "Trebuchet MS", "Nunito", sans-serif;
+}
+
+[class*="font-['Inter']"] {
+  font-family: Inter, "Segoe UI", sans-serif;
+}
+
+.mobile-stage {
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: #193f35;
+}
+
+.phone-shell > * {
+  width: min(100%, 384px);
+  height: min(874px, 100dvh);
+  min-height: 0;
+  box-sizing: border-box;
+}
+
+.phone-shell > * > [data-layer="Pasek stanu"] {
+  height: max(3.5rem, env(safe-area-inset-top));
+  box-sizing: border-box;
+}
+
+.phone-shell > * > [data-layer="Wskaźnik gestów"] {
+  height: max(4rem, calc(env(safe-area-inset-bottom) + 1.875rem));
+  padding-bottom: max(0.75rem, calc((env(safe-area-inset-bottom) - 0.3125rem) / 2));
+  box-sizing: border-box;
+}
+
+.phone-shell [data-layer="Pasek gestów"] {
+  width: 108px;
+  height: 4px;
+}
+
+.phone-shell > :is(.LosowaniePalcem, .WynikLosowania, .Pytanie) > [data-layer="Pasek stanu"],
+.phone-shell > :is(.LosowaniePalcem, .WynikLosowania, .Pytanie) > [data-layer="Wskaźnik gestów"] {
+  display: none;
+}
+
+.phone-shell > * > [data-layer="Treść"] {
+  flex: 1 1 auto;
+  min-height: 0;
+  height: auto;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.phone-shell > * > [data-layer="Jak grać?"].JakGra {
+  left: 12px;
+  width: calc(100% - 24px);
+}
+
+.phone-shell > * > [data-layer="Jak działa losowanie?"] {
+  left: 12px;
+  width: calc(100% - 24px);
+}
+
+.phone-shell > * > [data-layer="Treść"]::-webkit-scrollbar {
+  display: none;
+}
+
+.phone-shell [data-layer="Pole dotyku czterech graczy"] {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.phone-shell [data-layer="Zaczynamy!"],
+.phone-shell [data-layer="Gramy w świąteczny miks"],
+.phone-shell [data-layer="Jak grać?"],
+.phone-shell [data-layer="Oceń grę"],
+.phone-shell [data-layer="Zasady gry"],
+.phone-shell [data-layer="Podziel się opinią"],
+.phone-shell [data-layer="Wszystko jasne!"],
+.phone-shell [data-layer="Jasne, losujemy!"],
+.phone-shell [data-layer="Pokaż pytanie"],
+.phone-shell [data-layer="Losuj jeszcze raz"],
+.phone-shell [data-layer="Następna runda"],
+.phone-shell [data-layer="Inne pytanie"],
+.phone-shell [data-layer="Ikona: back"],
+.phone-shell [data-layer="Ikona: help"],
+.phone-shell [data-layer="Ikona: gear"] {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.phone-shell [data-layer="Ikona: close"] {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.Kategorie[data-selected-category="Świąteczny miks"] [data-layer="Świąteczny miks"]:has(> [data-layer="Opis kategorii"]),
+.Kategorie[data-selected-category="Przy rodzinnym stole"] [data-layer="Przy rodzinnym stole"]:has(> [data-layer="Opis kategorii"]),
+.Kategorie[data-selected-category="Śmiechu warte"] [data-layer="Śmiechu warte"]:has(> [data-layer="Opis kategorii"]),
+.Kategorie[data-selected-category="Zimowe wspomnienia"] [data-layer="Zimowe wspomnienia"]:has(> [data-layer="Opis kategorii"]) {
+  outline: 2px solid #eabd68;
+  outline-offset: -2px;
+}
+
+.phone-shell [data-layer="Zaczynamy!"]:active,
+.phone-shell [data-layer="Gramy w świąteczny miks"]:active,
+.phone-shell [data-layer="Pokaż pytanie"]:active,
+.phone-shell [data-layer="Następna runda"]:active {
+  transform: scale(0.985);
+}
+
+@media (max-width: 500px) {
+  .phone-shell > * {
+    border-radius: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
